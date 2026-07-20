@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0" />
+  <title>Kaderstärke</title>
+  <meta name="description" content="Kaderstärke berechnen mit Würfelmodifikator" />
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#16342A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kaderstärke" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="app-header">
+      <span class="app-header__eyebrow">Kaderanalyse</span>
+      <h1 class="app-header__title">Kaderstärke</h1>
+    </header>
+
+    <main class="app-main">
+
+      <!-- Eingabekarte -->
+      <section class="card input-card" aria-label="Eingaben">
+
+        <div class="field-row" data-row="kader">
+          <label class="field-row__label" for="input-kader">Sterne Gesamtkader</label>
+          <div class="field-row__control">
+            <input
+              class="field-row__input"
+              type="text"
+              inputmode="decimal"
+              id="input-kader"
+              placeholder="0"
+              aria-describedby="input-kader-error"
+            />
+          </div>
+        </div>
+        <p class="field-error" id="input-kader-error" role="alert" hidden>Bitte eine gültige Zahl eingeben.</p>
+
+        <div class="divider"></div>
+
+        <div class="field-row" data-row="angriff">
+          <label class="field-row__label" for="input-angriff">Angriff</label>
+          <div class="field-row__control">
+            <input
+              class="field-row__input"
+              type="text"
+              inputmode="decimal"
+              id="input-angriff"
+              placeholder="0"
+              aria-describedby="input-angriff-error"
+            />
+            <button class="dice-btn" type="button" data-category="angriff" aria-label="Würfeln für Angriff">
+              <span class="dice-btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="8" cy="8" r="1.6" fill="currentColor"/>
+                  <circle cx="16" cy="8" r="1.6" fill="currentColor"/>
+                  <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+                  <circle cx="8" cy="16" r="1.6" fill="currentColor"/>
+                  <circle cx="16" cy="16" r="1.6" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <p class="field-error" id="input-angriff-error" role="alert" hidden>Bitte eine gültige Zahl eingeben.</p>
+
+        <div class="divider"></div>
+
+        <div class="field-row" data-row="mittelfeld">
+          <label class="field-row__label" for="input-mittelfeld">Mittelfeld</label>
+          <div class="field-row__control">
+            <input
+              class="field-row__input"
+              type="text"
+              inputmode="decimal"
+              id="input-mittelfeld"
+              placeholder="0"
+              aria-describedby="input-mittelfeld-error"
+            />
+            <button class="dice-btn" type="button" data-category="mittelfeld" aria-label="Würfeln für Mittelfeld">
+              <span class="dice-btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="8" cy="8" r="1.6" fill="currentColor"/>
+                  <circle cx="16" cy="8" r="1.6" fill="currentColor"/>
+                  <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+                  <circle cx="8" cy="16" r="1.6" fill="currentColor"/>
+                  <circle cx="16" cy="16" r="1.6" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <p class="field-error" id="input-mittelfeld-error" role="alert" hidden>Bitte eine gültige Zahl eingeben.</p>
+
+        <div class="divider"></div>
+
+        <div class="field-row" data-row="verteidigung">
+          <label class="field-row__label" for="input-verteidigung">Verteidigung</label>
+          <div class="field-row__control">
+            <input
+              class="field-row__input"
+              type="text"
+              inputmode="decimal"
+              id="input-verteidigung"
+              placeholder="0"
+              aria-describedby="input-verteidigung-error"
+            />
+            <button class="dice-btn" type="button" data-category="verteidigung" aria-label="Würfeln für Verteidigung">
+              <span class="dice-btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="8" cy="8" r="1.6" fill="currentColor"/>
+                  <circle cx="16" cy="8" r="1.6" fill="currentColor"/>
+                  <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+                  <circle cx="8" cy="16" r="1.6" fill="currentColor"/>
+                  <circle cx="16" cy="16" r="1.6" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <p class="field-error" id="input-verteidigung-error" role="alert" hidden>Bitte eine gültige Zahl eingeben.</p>
+
+      </section>
+
+      <!-- Ergebnisbereich -->
+      <section class="card result-card" id="result-card" aria-live="polite" hidden>
+
+        <p class="result-card__label">Gewürfelt</p>
+
+        <div class="dice-display" id="dice-display">
+          <div class="die" id="die-1">
+            <div class="die__face" data-pips="1">
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            </div>
+          </div>
+          <span class="dice-display__plus">+</span>
+          <div class="die" id="die-2">
+            <div class="die__face" data-pips="1">
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            </div>
+          </div>
+        </div>
+
+        <p class="result-card__sum" id="dice-sum">4 + 5 = 9</p>
+
+        <div class="divider divider--soft"></div>
+
+        <p class="result-card__label">Gewählte Kategorie</p>
+        <p class="result-card__category" id="chosen-category">Verteidigung</p>
+
+        <div class="divider divider--soft"></div>
+
+        <p class="result-card__label">Berechnung</p>
+        <p class="result-card__formula" id="calc-formula">6.5 + 9 = 15.5</p>
+        <p class="result-card__total" id="calc-total">Verteidigung: 15.5</p>
+
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <span id="install-hint" class="app-footer__hint" hidden>Zum Startbildschirm hinzufügen für die App-Erfahrung</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
